@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculate</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="calc">
+  <h1>Calculate</h1>
+  <div class="history-mini" id="operacion" aria-live="polite"></div>
+  <div id="display" role="status" aria-live="polite">0</div>
+  <div id="mensaje" role="alert"></div>
+
+  <div class="grid">
+    <button class="dark" aria-label="Constante e" onclick="agregar('e')">e</button>
+    <button class="dark" aria-label="Porcentaje" onclick="agregar('%')">%</button>
+    <button class="dark" aria-label="Seno" onclick="agregar('sin(')">sin</button>
+    <button class="dark" aria-label="Grados" onclick="agregar('deg(')">deg</button>
+
+    <button class="red" aria-label="Limpiar todo" onclick="limpiar()">C</button>
+    <button class="blue" aria-label="Abrir paréntesis" onclick="agregar('(')">(</button>
+    <button class="blue" aria-label="Cerrar paréntesis" onclick="agregar(')')">)</button>
+    <button class="blue" aria-label="Dividir" onclick="agregar('/')">/</button>
+
+    <button class="blue" aria-label="Número 7" onclick="agregar('7')">7</button>
+    <button class="blue" aria-label="Número 8" onclick="agregar('8')">8</button>
+    <button class="blue" aria-label="Número 9" onclick="agregar('9')">9</button>
+    <button class="orange" aria-label="Multiplicar" onclick="agregar('x')">x</button>
+
+    <button class="blue" aria-label="Número 4" onclick="agregar('4')">4</button>
+    <button class="blue" aria-label="Número 5" onclick="agregar('5')">5</button>
+    <button class="blue" aria-label="Número 6" onclick="agregar('6')">6</button>
+    <button class="orange" aria-label="Restar" onclick="agregar('-')">-</button>
+
+    <button class="blue" aria-label="Número 1" onclick="agregar('1')">1</button>
+    <button class="blue" aria-label="Número 2" onclick="agregar('2')">2</button>
+    <button class="blue" aria-label="Número 3" onclick="agregar('3')">3</button>
+    <button class="orange" aria-label="Sumar" onclick="agregar('+')">+</button>
+
+    <button class="blue" aria-label="Número 0" onclick="agregar('0')">0</button>
+    <button class="blue" aria-label="Doble cero" onclick="agregar('00')">00</button>
+    <button class="blue" aria-label="Punto decimal" onclick="agregar('.')">.</button>
+    <button class="green" aria-label="Calcular resultado" onclick="calcular()">=</button>
+  </div>
+
+  <div class="hist-box">
+    <h3>Historial <button onclick="borrarHistorial()">Borrar</button></h3>
+    <ul id="historial"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
